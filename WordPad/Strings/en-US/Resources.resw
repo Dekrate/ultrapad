@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -136,7 +136,7 @@
     <value>App theme</value>
   </data>
   <data name="apptitle.Text" xml:space="preserve">
-    <value>Document - RectifyPad</value>
+    <value>Document - UltraPad</value>
   </data>
   <data name="bottr.Text" xml:space="preserve">
     <value>Bottom:</value>
@@ -145,7 +145,7 @@
     <value>Copy</value>
   </data>
   <data name="copyrighttext.Text" xml:space="preserve">
-    <value>© 2025 Lixkote. All rights reserved.</value>
+    <value>© 2026 Lixkote. All rights reserved.</value>
   </data>
   <data name="EditingFindBox.Text" xml:space="preserve">
     <value>Find</value>
@@ -199,7 +199,7 @@
     <value>Orientation</value>
   </data>
   <data name="packageversiontext.Text" xml:space="preserve">
-    <value>RectifyPad 11.2311.1</value>
+    <value>UltraPad 11.2603.270.0</value>
   </data>
   <data name="pagesetupdialog.SecondaryButtonText" xml:space="preserve">
     <value>Cancel</value>
@@ -458,7 +458,7 @@
     <value>Margins (points)</value>
   </data>
   <data name="githubtext.Text" xml:space="preserve">
-    <value>To learn how you can contribute to Rectify11 and RectifyPad,  &lt;LineBreak/&gt;check out the projects on their &lt;Hyperlink NavigateUri="https://github.com/Rectify11" TextDecorations="None"&gt; GitHub&lt;/Hyperlink&gt; page</value>
+    <value>To learn how you can contribute to Rectify11 and UltraPad,  &lt;LineBreak/&gt;check out the projects on their &lt;Hyperlink NavigateUri="https://github.com/Lixkote/UltraPad" TextDecorations="None"&gt; GitHub&lt;/Hyperlink&gt; page</value>
   </data>
   <data name="MenuResizePicture.Text" xml:space="preserve">
     <value>Resize picture</value>
@@ -484,7 +484,182 @@
   <data name="lists.Text" xml:space="preserve">
     <value>Lists</value>
   </data>
+  <data name="listsTooltip.Content" xml:space="preserve">
+    <value>List</value>
+  </data>
   <data name="paragr.Text" xml:space="preserve">
     <value>Paragraph</value>
+  </data>
+  <!-- New keys for previously hardcoded strings -->
+  <data name="UnsavedDialogTitle.Text" xml:space="preserve">
+    <value>Do you want to save your work?</value>
+  </data>
+  <data name="UnsavedDialogContent.Text" xml:space="preserve">
+    <value>There are unsaved changes in</value>
+  </data>
+  <data name="SaveButton.Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="DontSaveButton.Text" xml:space="preserve">
+    <value>Don't save</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="FileSaveError.Text" xml:space="preserve">
+    <value>File couldn't be saved.</value>
+  </data>
+  <data name="InsertDateTimeTitle.Text" xml:space="preserve">
+    <value>Insert current date and time</value>
+  </data>
+  <data name="OKButton.Content" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="InvalidOdtFile.Text" xml:space="preserve">
+    <value>Invalid ODT file: content.xml not found.</value>
+  </data>
+  <data name="Print.Text" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="Zoom.Text" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Display.Text" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Pages.Text" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="ClosePreview.Text" xml:space="preserve">
+    <value>Close Preview</value>
+  </data>
+  <data name="DocsTree.Text" xml:space="preserve">
+    <value>Docs tree</value>
+  </data>
+  <data name="StatusBar.Text" xml:space="preserve">
+    <value>Status bar</value>
+  </data>
+  <data name="FontEnlarge.Content" xml:space="preserve">
+    <value>Font enlarge</value>
+  </data>
+  <data name="FontDislarge.Content" xml:space="preserve">
+    <value>Font dislarge</value>
+  </data>
+  <data name="Bold.Content" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Italic.Content" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="Underline.Content" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Strikethrough.Content" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="Subscript.Content" xml:space="preserve">
+    <value>Subscript</value>
+  </data>
+  <data name="Superscript.Content" xml:space="preserve">
+    <value>Superscript</value>
+  </data>
+  <data name="FontTextColor.Content" xml:space="preserve">
+    <value>Font text color</value>
+  </data>
+  <data name="FontBackgroundColor.Content" xml:space="preserve">
+    <value>Font background color</value>
+  </data>
+  <data name="NoColor.Text" xml:space="preserve">
+    <value>No color</value>
+  </data>
+  <data name="AlignLeft.Content" xml:space="preserve">
+    <value>Align left</value>
+  </data>
+  <data name="AlignCenter.Content" xml:space="preserve">
+    <value>Align center</value>
+  </data>
+  <data name="AlignRight.Content" xml:space="preserve">
+    <value>Align right</value>
+  </data>
+  <data name="Justified.Content" xml:space="preserve">
+    <value>Justified</value>
+  </data>
+  <data name="ParagraphSettings.Content" xml:space="preserve">
+    <value>Paragraph settings</value>
+  </data>
+  <data name="ParagraphSpacing.Content" xml:space="preserve">
+    <value>Paragraph spacing</value>
+  </data>
+  <data name="IncreaseIndentLeft.Content" xml:space="preserve">
+    <value>Increase indent (left)</value>
+  </data>
+  <data name="IncreaseIndentRight.Content" xml:space="preserve">
+    <value>Increase indent (right)</value>
+  </data>
+  <data name="FindButton.Content" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Find.Text" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="TextToLookFor.Text" xml:space="preserve">
+    <value>Text to look for</value>
+  </data>
+  <data name="RemoveHighlightsButton.Content" xml:space="preserve">
+    <value>Remove highlights</value>
+  </data>
+  <data name="Replace.Text" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="NewText.Text" xml:space="preserve">
+    <value>New text</value>
+  </data>
+  <data name="ReplaceSelectedButton.Content" xml:space="preserve">
+    <value>Replace selected text</value>
+  </data>
+  <data name="ReplaceAllButton.Content" xml:space="preserve">
+    <value>Replace all occurrences</value>
+  </data>
+  <data name="ZoomOut.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="ZoomIn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="AdjustToWindow.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Adjust to window</value>
+  </data>
+  <data name="EnableAdvFeatures.Text" xml:space="preserve">
+    <value>Enable advanced features</value>
+  </data>
+  <data name="AdvFeaturesDesc.Text" xml:space="preserve">
+    <value>Documents tree view, multiple tabs</value>
+  </data>
+  <data name="OnlySystemTheme.Text" xml:space="preserve">
+    <value>Only system theme supported in the UWP version</value>
+  </data>
+  <data name="LeftAlignCombo.Text" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="RightAlignCombo.Text" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="CenterAlignCombo.Text" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="JustifyAlignCombo.Text" xml:space="preserve">
+    <value>Justified</value>
+  </data>
+  <data name="CreateFromFile.Text" xml:space="preserve">
+    <value>Create from file</value>
+  </data>
+  <data name="CreateNew.Text" xml:space="preserve">
+    <value>Create new</value>
+  </data>
+  <data name="DebugBuild.Text" xml:space="preserve">
+    <value>Debug build - errors can, and will happen!</value>
+  </data>
+  <data name="ContributorDekrate.Text" xml:space="preserve">
+    <value>Bug fixes: Dekrate</value>
   </data>
 </root>

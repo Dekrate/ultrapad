@@ -1,4 +1,4 @@
-﻿using Microsoft.Graphics.Canvas.Text;
+using Microsoft.Graphics.Canvas.Text;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -59,11 +59,45 @@ namespace RectifyPad
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
-    public sealed partial class MainPage : Page
+public sealed partial class MainPage : Page
     {
-        private bool saved = true;
+private bool saved = true;
 
         public bool _wasOpen = false;
+
+        private bool _isLoading = false;
+
+        private static Windows.ApplicationModel.Resources.ResourceLoader _loader;
+        
+        private static Windows.ApplicationModel.Resources.ResourceLoader GetLoader()
+        {
+            if (_loader == null)
+                _loader = Windows.ApplicationModel.Resources.ResourceLoader.GetForCurrentView();
+            return _loader;
+        }
+
+        private void MarkAsSaved()
+        {
+            saved = true;
+            Editor.Document.GetText(TextGetOptions.UseObjectText, out originalDocText);
+        }
+
+        /// <summary>
+        /// Strips the Zone.Identifier Alternate Data Stream from a saved file.
+        /// UWP's CachedFileManager adds ZoneId=3 (Internet zone) to saved files,
+        /// causing Windows to show "This file came from another computer" warnings.
+        /// </summary>
+        private static void StripZoneIdentifier(StorageFile file)
+        {
+            try
+            {
+                System.IO.File.Delete(file.Path + ":Zone.Identifier");
+            }
+            catch
+            {
+                // Zone.Identifier may not exist, or file may be on non-NTFS drive; ignore
+            }
+        }
 
         public StorageFile RichEditFile;
         private string appTitleStr => "UltraPad";
@@ -293,6 +327,8 @@ namespace RectifyPad
             pararibbontoolbarcol.MainPagea = this;
             fontribbontoolbarcol.Editor = Editor;
             TextRuler.editor = Editor;
+            TextRuler.editorScroll = RichTextScrollView;
+            TextRuler.ZoomSlider = ZoomSlider;
         }
 
         private async void PopulateRecents()
@@ -395,7 +431,7 @@ namespace RectifyPad
                                 else
                                 {
                                     // Handle case where content.xml is missing
-                                    await new Windows.UI.Popups.MessageDialog("Invalid ODT file: content.xml not found.").ShowAsync();
+                                    await new Windows.UI.Popups.MessageDialog(GetLoader().GetString("InvalidOdtFile")).ShowAsync();
                                 }
                             }
                         }
@@ -541,10 +577,12 @@ namespace RectifyPad
             Editor.Document.Selection.Paste(0);
         }
 
-        private void ZoomSlider_ValueChanged(object sender, Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+private void ZoomSlider_ValueChanged(object sender, Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
         {
+            if (_isUpdatingFromScroll) return;
             // Animate the zoom factor from the old value to the new value
             AnimateZoomSecond(e.OldValue, e.NewValue);
+            TextRuler.UpdateZoom(e.NewValue);
         }
 
 
@@ -594,16 +632,16 @@ namespace RectifyPad
             object value = Editor.Document.Selection.CharacterFormat.Bold = FormatEffect.Toggle;
         }
 
-        private async Task ShowUnsavedDialog()
+private async Task ShowUnsavedDialog()
         {
             string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
             ContentDialog aboutDialog = new ContentDialog()
             {
-                Title = "Do you want to save your work?",
-                Content = "There are unsaved changes in " + '\u0022' + fileName + '\u0022',
-                CloseButtonText = "Cancel",
-                PrimaryButtonText = "Save",
-                SecondaryButtonText = "Don't save",
+                Title = GetLoader().GetString("UnsavedDialogTitle"),
+                Content = GetLoader().GetString("UnsavedDialogContent") + " " + '\u0022' + fileName + '\u0022',
+                CloseButtonText = GetLoader().GetString("CancelButton"),
+                PrimaryButtonText = GetLoader().GetString("SaveButton"),
+                SecondaryButtonText = GetLoader().GetString("DontSaveButton"),
 
             };
             aboutDialog.DefaultButton = ContentDialogButton.Primary;
@@ -623,11 +661,11 @@ namespace RectifyPad
             string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
             ContentDialog aboutDialog = new ContentDialog()
             {
-                Title = "Do you want to save your work?",
-                Content = "There are unsaved changes in " + '\u0022' + fileName + '\u0022',
-                CloseButtonText = "Cancel",
-                PrimaryButtonText = "Save",
-                SecondaryButtonText = "Don't save",
+                Title = GetLoader().GetString("UnsavedDialogTitle"),
+                Content = GetLoader().GetString("UnsavedDialogContent") + " " + '\u0022' + fileName + '\u0022',
+                CloseButtonText = GetLoader().GetString("CancelButton"),
+                PrimaryButtonText = GetLoader().GetString("SaveButton"),
+                SecondaryButtonText = GetLoader().GetString("DontSaveButton"),
             };
 
             aboutDialog.DefaultButton = ContentDialogButton.Primary;
@@ -765,13 +803,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -805,15 +844,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -907,8 +947,8 @@ namespace RectifyPad
 
         private async void Button_Click_4Async(object sender, RoutedEventArgs e)
         {
-            ContentDialog dialog = new ContentDialog();
-            dialog.Title = "Insert current date and time";
+ContentDialog dialog = new ContentDialog();
+            dialog.Title = GetLoader().GetString("InsertDateTimeTitle");
 
             // Create a ListView for the user to select the date format
             ListView listView = new ListView();
@@ -937,7 +977,7 @@ namespace RectifyPad
             dialog.DefaultButton = ContentDialogButton.Primary;
 
             // Add an "Insert" button to the ContentDialog
-            dialog.PrimaryButtonText = "OK";
+dialog.PrimaryButtonText = GetLoader().GetString("OKButton");
             dialog.PrimaryButtonClick += (s, args) =>
             {
                 string selectedFormat = listView.SelectedItem as string;
@@ -946,7 +986,7 @@ namespace RectifyPad
             };
 
             // Add a "Cancel" button to the ContentDialog
-            dialog.SecondaryButtonText = "Cancel";
+            dialog.SecondaryButtonText = GetLoader().GetString("CancelButton");
 
             // Show the ContentDialog
             await dialog.ShowAsync();
@@ -984,12 +1024,19 @@ namespace RectifyPad
         bool isTextChanged = false;
         private readonly bool isCopy;
 
-        private void Editor_TextChanged(object sender, RoutedEventArgs e)
+private void Editor_TextChanged(object sender, RoutedEventArgs e)
         {
-            string textStart;
-            Editor.Document.GetText(TextGetOptions.UseObjectText, out textStart);
+            if (_isLoading) return;
 
-            if (textStart == "")
+            string currentText;
+            Editor.Document.GetText(TextGetOptions.UseObjectText, out currentText);
+
+            if (string.IsNullOrEmpty(currentText))
+            {
+                saved = true;
+                originalDocText = currentText;
+            }
+            else if (currentText == originalDocText)
             {
                 saved = true;
             }
@@ -1003,24 +1050,29 @@ namespace RectifyPad
         {
             if (saved == false) { e.Handled = true; await ShowUnsavedDialog(); }
         }
-        protected async override void OnNavigatedTo(NavigationEventArgs e)
+protected async override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            Window.Current.SetTitleBar(AppTitleBar);
             if (e.Parameter is StorageFile file)
             {
+                _isLoading = true;
                 using (IRandomAccessStream randAccStream = await file.OpenAsync(FileAccessMode.ReadWrite))
                 {
-                    IBuffer buffer = await FileIO.ReadBufferAsync(file);
-                    var reader = DataReader.FromBuffer(buffer);
-                    reader.UnicodeEncoding = UnicodeEncoding.Utf8;
-                    string text = reader.ReadString(buffer.Length);
                     // Load the file into the Document property of the RichEditBox.
-                    Editor.Document.LoadFromStream(TextSetOptions.FormatRtf, randAccStream);
+                    if (file.FileType.Equals(".txt", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Editor.Document.LoadFromStream(TextSetOptions.None, randAccStream);
+                    }
+                    else
+                    {
+                        Editor.Document.LoadFromStream(TextSetOptions.FormatRtf, randAccStream);
+                    }
                     Editor.Document.GetText(TextGetOptions.UseObjectText, out originalDocText);
-                    //editor.Document.SetText(Windows.UI.Text.TextSetOptions.FormatRtf, text);
                     fileNameWithPath = file.Path;
                 }
-                saved = true;
+                _isLoading = false;
+                MarkAsSaved();
                 fileNameWithPath = file.Path;
                 Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
                 Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
@@ -1091,13 +1143,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -1131,15 +1184,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -1213,13 +1267,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -1253,15 +1308,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -1335,13 +1391,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -1375,15 +1432,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -1457,13 +1515,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -1497,15 +1556,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -1594,13 +1654,14 @@ namespace RectifyPad
                     // Let Windows know that we're finished changing the file so the
                     // other app can update the remote version of the file.
                     FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                     if (status != FileUpdateStatus.Complete)
                     {
                         Windows.UI.Popups.MessageDialog errorBox =
-                            new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                            new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                         await errorBox.ShowAsync();
                     }
-                    saved = true;
+                    MarkAsSaved();
                     fileNameWithPath = file.Path;
                     AppTitle.Text = file.Name + " - " + appTitleStr;
                     Windows.Storage.AccessCache.StorageApplicationPermissions.MostRecentlyUsedList.Add(file);
@@ -1634,15 +1695,16 @@ namespace RectifyPad
                         // Let Windows know that we're finished changing the file so the
                         // other app can update the remote version of the file.
                         FileUpdateStatus status = await CachedFileManager.CompleteUpdatesAsync(file);
+                    StripZoneIdentifier(file);
                         if (status != FileUpdateStatus.Complete)
                         {
                             Windows.UI.Popups.MessageDialog errorBox =
-                                new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                                new Windows.UI.Popups.MessageDialog(GetLoader().GetString("FileSaveError") + " " + file.Name);
                             await errorBox.ShowAsync();
                         }
-                        saved = true;
+                        MarkAsSaved();
                         AppTitle.Text = file.Name + " - " + appTitleStr;
-                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove("CurrentlyOpenFile");
+                        Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.AddOrReplace("CurrentlyOpenFile", file);
                     }
                 }
                 catch (Exception)
@@ -1689,9 +1751,26 @@ namespace RectifyPad
             ZoomSlider.Value = Math.Min(ZoomSlider.Value + 0.1, ZoomSlider.Maximum);
         }
 
-        private void AnimateZoomSecond(double fromValue, double toValue)
+private void AnimateZoomSecond(double fromValue, double toValue)
         {
             RichTextScrollView.ChangeView(0, 0, (float)ZoomSlider.Value);
+        }
+
+        private bool _isUpdatingFromScroll = false;
+
+        private void RichTextScrollView_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
+        {
+            if (_isUpdatingFromScroll) return;
+            _isUpdatingFromScroll = true;
+            try
+            {
+                TextRuler.UpdateZoom(RichTextScrollView.ZoomFactor);
+                TextRuler.SyncHorizontalScroll(RichTextScrollView.HorizontalOffset);
+            }
+            finally
+            {
+                _isUpdatingFromScroll = false;
+            }
         }
 
         private void MenuCut_Click(object sender, RoutedEventArgs e)
@@ -1899,7 +1978,7 @@ namespace RectifyPad
 
         private async void Button_Click_2(object sender, RoutedEventArgs e)
         {
-            await Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/Lixkote/RectifyPad"));
+            await Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/Lixkote/UltraPad"));
         }
 
         private void ShareButton_Click(object sender, RoutedEventArgs e)
@@ -2000,17 +2079,6 @@ namespace RectifyPad
                 if (richEditBox != null)
                 {
                     richEditBox.Document.Selection.TypeText("\t");
-                    e.Handled = true;
-                }
-            }
-            else if (e.Key == VirtualKey.A && (Window.Current.CoreWindow.GetKeyState(VirtualKey.Control) & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down)
-            {
-                RichEditBox richEditBox = sender as RichEditBox;
-                if (richEditBox != null)
-                {
-                    Editor.Focus(FocusState.Programmatic);
-                    int lastPosition = Editor.Document.Selection.EndPosition;
-                    Editor.Document.Selection.SetRange(0, lastPosition);
                     e.Handled = true;
                 }
             }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,12 +15,6 @@ namespace RectifyPad
     {
         protected override void OnKeyDown(KeyRoutedEventArgs e)
         {
-            var ctrl = Window.Current.CoreWindow.GetKeyState(VirtualKey.Control);
-
-            if (ctrl.HasFlag(CoreVirtualKeyStates.Down))
-            {
-                return;
-            }
             base.OnKeyDown(e);
         }
     }

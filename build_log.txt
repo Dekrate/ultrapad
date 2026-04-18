@@ -1,0 +1,5 @@
+Wersja programu MSBuild 18.3.0-release-26070-10+3972042b7 dla .NET Framework
+
+D:\projekty edukacyjne\ultrapad\WordPad\WordPadApp.csproj(457,5): warning : WordPadApp.csproj is Multilingual build enabled, but the Multilingual App Toolkit is unavailable during the build. If building with Visual Studio, please check to ensure that toolkit is properly installed.
+  WordPadApp -> D:\projekty edukacyjne\ultrapad\WordPad\bin\x64\Debug\WordPad.exe
+  WordPadApp -> D:\projekty edukacyjne\ultrapad\WordPad\AppPackages\WordPadApp_11.2311.2.0_x64_Debug_Test\WordPadApp_11.2311.2.0_x64_Debug.msix

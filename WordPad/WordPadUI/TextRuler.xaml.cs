@@ -1,4 +1,4 @@
-﻿using DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml.Drawing;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -26,11 +26,39 @@ namespace WordPad.WordPadUI
         public ScrollViewer editorScroll;
         bool isTextSelectionChanging;
 
-        public Slider ZoomSlider { get; private set; }
+        public Slider ZoomSlider { get; set; }
+
+        private bool _isSyncingScroll = false;
 
         public TextRuler()
         {
             this.InitializeComponent();
+            RulerGrid.RenderTransform = new ScaleTransform();
+        }
+
+        public void UpdateZoom(double zoomFactor)
+        {
+            if (RulerGrid.RenderTransform is ScaleTransform scaleTransform)
+            {
+                scaleTransform.ScaleX = zoomFactor;
+                scaleTransform.ScaleY = 1.0; // Don't scale vertically - only horizontal
+            }
+        }
+
+        public void SyncHorizontalScroll(double horizontalOffset)
+        {
+            if (SCR3 != null)
+            {
+                _isSyncingScroll = true;
+                try
+                {
+                    SCR3.ChangeView(horizontalOffset, 0, null, true);
+                }
+                finally
+                {
+                    _isSyncingScroll = false;
+                }
+            }
         }
         public string GetText(RichEditBox RichEditor)
         {
@@ -42,7 +70,11 @@ namespace WordPad.WordPadUI
 
         private void SCR3_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
-            ZoomSlider.Value = editorScroll.ZoomFactor;
+            if (_isSyncingScroll) return;
+            if (editorScroll != null && ZoomSlider != null)
+            {
+                ZoomSlider.Value = editorScroll.ZoomFactor;
+            }
         }
 
         private void TabIndent_ValueChanged(object sender, Windows.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)

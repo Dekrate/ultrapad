@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="aboutapp.Text" xml:space="preserve">
-    <value>Informacje o programie UltraPad</value>
+    <value>O aplikacji UltraPad</value>
   </data>
   <data name="addspace.Content" xml:space="preserve">
     <value>Dodaj 10-punktową spację po akapitach</value>
@@ -145,7 +145,7 @@
     <value>Kopiuj</value>
   </data>
   <data name="copyrighttext.Text" xml:space="preserve">
-    <value>© 2025 Lixkote. Wszelkie prawa zastrzeżone.</value>
+    <value>© 2026 Lixkote. Wszelkie prawa zastrzeżone.</value>
   </data>
   <data name="EditingFindBox.Text" xml:space="preserve">
     <value>Znajdź</value>
@@ -199,7 +199,7 @@
     <value>Orientacja</value>
   </data>
   <data name="packageversiontext.Text" xml:space="preserve">
-    <value>RectifyPad 11.2311.1</value>
+    <value>UltraPad 11.2603.270.0</value>
   </data>
   <data name="pagesetupdialog.SecondaryButtonText" xml:space="preserve">
     <value>Anuluj</value>
@@ -362,7 +362,7 @@
     <value>Motyw ciemny edytora</value>
   </data>
   <data name="darkeditortext.Text" xml:space="preserve">
-    <value>Funkcja eksperymentalna - włącza motyw ciemny w oknie edytora. Drukowanie z tą opcją nie jest możliwe.</value>
+    <value>Funkcja eksperymentalna — włącza motyw ciemny w obszarze edytora. Drukowanie z tą opcją nie jest możliwe.</value>
   </data>
   <data name="spell.Text" xml:space="preserve">
     <value>Pisownia</value>
@@ -458,7 +458,7 @@
     <value>Marginesy (punkty)</value>
   </data>
   <data name="githubtext.Text" xml:space="preserve">
-    <value />
+    <value>Aby dowiedzieć się, jak możesz wesprzeć Rectify11 i UltraPad, &lt;LineBreak/&gt;odwiedź projekty na stronie &lt;Hyperlink NavigateUri="https://github.com/Lixkote/UltraPad" TextDecorations="None"&gt;GitHub&lt;/Hyperlink&gt;</value>
   </data>
   <data name="MenuResizePicture.Text" xml:space="preserve">
     <value>Zmień rozmiar obrazu</value>
@@ -481,10 +481,185 @@
   <data name="lists.Text" xml:space="preserve">
     <value>Listy</value>
   </data>
+  <data name="listsTooltip.Content" xml:space="preserve">
+    <value>Listy</value>
+  </data>
   <data name="paragr.Text" xml:space="preserve">
     <value>Akapit</value>
   </data>
   <data name="cut.Text" xml:space="preserve">
     <value>Wytnij</value>
+  </data>
+  <!-- New keys for previously hardcoded strings -->
+  <data name="UnsavedDialogTitle.Text" xml:space="preserve">
+    <value>Czy chcesz zapisać swoją pracę?</value>
+  </data>
+  <data name="UnsavedDialogContent.Text" xml:space="preserve">
+    <value>Niezapisane zmiany w dokumencie</value>
+  </data>
+  <data name="SaveButton.Text" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="DontSaveButton.Text" xml:space="preserve">
+    <value>Nie zapisuj</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="FileSaveError.Text" xml:space="preserve">
+    <value>Nie można zapisać pliku</value>
+  </data>
+  <data name="InsertDateTimeTitle.Text" xml:space="preserve">
+    <value>Wstaw bieżącą datę i godzinę</value>
+  </data>
+  <data name="OKButton.Content" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="InvalidOdtFile.Text" xml:space="preserve">
+    <value>Nieprawidłowy plik ODT: nie znaleziono content.xml.</value>
+  </data>
+  <data name="Print.Text" xml:space="preserve">
+    <value>Drukuj</value>
+  </data>
+  <data name="Zoom.Text" xml:space="preserve">
+    <value>Powiększenie</value>
+  </data>
+  <data name="Display.Text" xml:space="preserve">
+    <value>Widok</value>
+  </data>
+  <data name="Pages.Text" xml:space="preserve">
+    <value>Strony</value>
+  </data>
+  <data name="ClosePreview.Text" xml:space="preserve">
+    <value>Zamknij podgląd</value>
+  </data>
+  <data name="DocsTree.Text" xml:space="preserve">
+    <value>Drzewo dokumentów</value>
+  </data>
+  <data name="StatusBar.Text" xml:space="preserve">
+    <value>Pasek stanu</value>
+  </data>
+  <data name="FontEnlarge.Content" xml:space="preserve">
+    <value>Powiększ czcionkę</value>
+  </data>
+  <data name="FontDislarge.Content" xml:space="preserve">
+    <value>Pomniejsz czcionkę</value>
+  </data>
+  <data name="Bold.Content" xml:space="preserve">
+    <value>Pogrubienie</value>
+  </data>
+  <data name="Italic.Content" xml:space="preserve">
+    <value>Kursywa</value>
+  </data>
+  <data name="Underline.Content" xml:space="preserve">
+    <value>Podkreślenie</value>
+  </data>
+  <data name="Strikethrough.Content" xml:space="preserve">
+    <value>Przekreślenie</value>
+  </data>
+  <data name="Subscript.Content" xml:space="preserve">
+    <value>Indeks dolny</value>
+  </data>
+  <data name="Superscript.Content" xml:space="preserve">
+    <value>Indeks górny</value>
+  </data>
+  <data name="FontTextColor.Content" xml:space="preserve">
+    <value>Kolor tekstu</value>
+  </data>
+  <data name="FontBackgroundColor.Content" xml:space="preserve">
+    <value>Kolor tła tekstu</value>
+  </data>
+  <data name="NoColor.Text" xml:space="preserve">
+    <value>Brak koloru</value>
+  </data>
+  <data name="AlignLeft.Content" xml:space="preserve">
+    <value>Wyrównaj do lewej</value>
+  </data>
+  <data name="AlignCenter.Content" xml:space="preserve">
+    <value>Wyrównaj do środka</value>
+  </data>
+  <data name="AlignRight.Content" xml:space="preserve">
+    <value>Wyrównaj do prawej</value>
+  </data>
+  <data name="Justified.Content" xml:space="preserve">
+    <value>Wyjustowany</value>
+  </data>
+  <data name="ParagraphSettings.Content" xml:space="preserve">
+    <value>Ustawienia akapitu</value>
+  </data>
+  <data name="ParagraphSpacing.Content" xml:space="preserve">
+    <value>Odstępy akapitu</value>
+  </data>
+  <data name="IncreaseIndentLeft.Content" xml:space="preserve">
+    <value>Zwiększ wcięcie (lewe)</value>
+  </data>
+  <data name="IncreaseIndentRight.Content" xml:space="preserve">
+    <value>Zwiększ wcięcie (prawe)</value>
+  </data>
+  <data name="FindButton.Content" xml:space="preserve">
+    <value>Znajdź</value>
+  </data>
+  <data name="Find.Text" xml:space="preserve">
+    <value>Znajdź</value>
+  </data>
+  <data name="TextToLookFor.Text" xml:space="preserve">
+    <value>Szukany tekst</value>
+  </data>
+  <data name="RemoveHighlightsButton.Content" xml:space="preserve">
+    <value>Usuń podświetlenia</value>
+  </data>
+  <data name="Replace.Text" xml:space="preserve">
+    <value>Zamień</value>
+  </data>
+  <data name="NewText.Text" xml:space="preserve">
+    <value>Nowy tekst</value>
+  </data>
+  <data name="ReplaceSelectedButton.Content" xml:space="preserve">
+    <value>Zamień zaznaczony tekst</value>
+  </data>
+  <data name="ReplaceAllButton.Content" xml:space="preserve">
+    <value>Zamień wszystkie</value>
+  </data>
+  <data name="ZoomOut.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pomniejsz</value>
+  </data>
+  <data name="ZoomIn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Powiększ</value>
+  </data>
+  <data name="AdjustToWindow.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Dopasuj do okna</value>
+  </data>
+  <data name="EnableAdvFeatures.Text" xml:space="preserve">
+    <value>Włącz funkcje zaawansowane</value>
+  </data>
+  <data name="AdvFeaturesDesc.Text" xml:space="preserve">
+    <value>Drzewo dokumentów, wiele kart</value>
+  </data>
+  <data name="OnlySystemTheme.Text" xml:space="preserve">
+    <value>Tylko motyw systemowy jest obsługiwany w wersji UWP</value>
+  </data>
+  <data name="LeftAlignCombo.Text" xml:space="preserve">
+    <value>Do lewej</value>
+  </data>
+  <data name="RightAlignCombo.Text" xml:space="preserve">
+    <value>Do prawej</value>
+  </data>
+  <data name="CenterAlignCombo.Text" xml:space="preserve">
+    <value>Na środku</value>
+  </data>
+  <data name="JustifyAlignCombo.Text" xml:space="preserve">
+    <value>Wyjustowany</value>
+  </data>
+  <data name="CreateFromFile.Text" xml:space="preserve">
+    <value>Utwórz z pliku</value>
+  </data>
+  <data name="CreateNew.Text" xml:space="preserve">
+    <value>Utwórz nowy</value>
+  </data>
+  <data name="DebugBuild.Text" xml:space="preserve">
+    <value>Wersja debug — błędy mogą się zdarzać!</value>
+  </data>
+  <data name="ContributorDekrate.Text" xml:space="preserve">
+    <value>Bug fixes: Dekrate</value>
   </data>
 </root>

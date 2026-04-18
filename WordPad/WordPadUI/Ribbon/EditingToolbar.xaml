@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="WordPad.WordPadUI.Ribbon.EditingToolbar"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -48,15 +48,15 @@
                         FontSize="12"
                         FontWeight="SemiBold"
                         Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Find" />
+                        x:Uid="Find" Text="Find" />
 
                             <TextBox
                         x:Name="findBox"
                         Width="330"
-                        PlaceholderText="Text to look for" />
+                        x:Uid="TextToLookFor" PlaceholderText="Text to look for" />
                             <StackPanel Orientation="Horizontal">
-                                <Button Margin="0,10,0,0" Click="FindButton_Click">Find</Button>
-                                <Button Margin="5,10,0,0" Click="RemoveHighlightButton_Click">Remove highlights</Button>
+                                <Button Margin="0,10,0,0" Click="FindButton_Click" x:Uid="FindButton">Find</Button>
+                                <Button Margin="5,10,0,0" Click="RemoveHighlightButton_Click" x:Uid="RemoveHighlightsButton">Remove highlights</Button>
                             </StackPanel>
 
                             <TextBlock
@@ -64,14 +64,14 @@
                         FontSize="12"
                         FontWeight="SemiBold"
                         Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Replace" />
+                        x:Uid="Replace" Text="Replace" />
                             <TextBox
                         x:Name="replaceBox"
                         Width="330"
-                        PlaceholderText="New text" />
+                        x:Uid="NewText" PlaceholderText="New text" />
                             <StackPanel Orientation="Horizontal">
-                                <Button Margin="0,10,0,0" Click="ReplaceSelected_Click">Replace selected text</Button>
-                                <Button Margin="5,10,0,0" Click="ReplaceAll_Click">Replace all occurrences</Button>
+                                <Button Margin="0,10,0,0" Click="ReplaceSelected_Click" x:Uid="ReplaceSelectedButton">Replace selected text</Button>
+                                <Button Margin="5,10,0,0" Click="ReplaceAll_Click" x:Uid="ReplaceAllButton">Replace all occurrences</Button>
                             </StackPanel>
                         </StackPanel>
                     </Flyout>
@@ -100,15 +100,15 @@
                         FontSize="12"
                         FontWeight="SemiBold"
                         Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Find" />
+                        x:Uid="Find" Text="Find" />
 
                             <TextBox
                         x:Name="replacefindBox"
                         Width="330"
-                        PlaceholderText="Text to look for" />
+                        x:Uid="TextToLookFor" PlaceholderText="Text to look for" />
                             <StackPanel Orientation="Horizontal">
-                                <Button Margin="0,10,0,0" Click="FindButton_Click">Find</Button>
-                                <Button Margin="5,10,0,0" Click="RemoveHighlightButton_Click">Remove highlights</Button>
+                                <Button Margin="0,10,0,0" Click="FindButton_Click" x:Uid="FindButton">Find</Button>
+                                <Button Margin="5,10,0,0" Click="RemoveHighlightButton_Click" x:Uid="RemoveHighlightsButton">Remove highlights</Button>
                             </StackPanel>
                         </StackPanel>
                     </Flyout>
