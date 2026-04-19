@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -23,8 +23,19 @@ namespace WordPad.WordPadUI
         public ParagraphDialog()
         {
             this.InitializeComponent();
-
-
+            
+            // Handle primary button click (Tabs button)
+            this.PrimaryButtonClick += ParagraphDialog_PrimaryButtonClick;
+        }
+        
+        private async void ParagraphDialog_PrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
+        {
+            // Cancel the dialog close
+            args.Cancel = true;
+            
+            // Open Tabs dialog
+            var tabsDialog = new TabsDialog();
+            await tabsDialog.ShowAsync();
         }
     }
 }

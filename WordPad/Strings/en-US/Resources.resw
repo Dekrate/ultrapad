@@ -662,4 +662,16 @@
   <data name="ContributorDekrate.Text" xml:space="preserve">
     <value>Bug fixes: Dekrate</value>
   </data>
+<data name="_10ptspace.Text" xml:space="preserve">
+    <value>Add 10pt space after paragraphs</value>
+  </data>
+  <data name="FontSizeError0To300" xml:space="preserve">
+    <value>The font size must be a number between 0 and 300.</value>
+  </data>
+  <data name="FontSizeError8To200" xml:space="preserve">
+    <value>The font size must be a number between 8 and 200.</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
 </root>

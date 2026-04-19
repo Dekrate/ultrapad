@@ -204,7 +204,7 @@
                         <muxc:RadioMenuFlyoutItem GroupName="s" Tag="1.5" x:Name="spacingradio3" Text="1,5" Click="RadioMenuFlyoutItem_Click_2"/>
                         <muxc:RadioMenuFlyoutItem GroupName="s" Tag="2" x:Name="spacingradio4" Text="2" Click="RadioMenuFlyoutItem_Click_3"/>
                         <MenuFlyoutSeparator/>
-                        <ToggleMenuFlyoutItem x:Name="_10pt" Text="Add 10pt space after paragraphs" />
+                        <ToggleMenuFlyoutItem x:Name="_10pt" x:Uid="_10ptspace" />
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>

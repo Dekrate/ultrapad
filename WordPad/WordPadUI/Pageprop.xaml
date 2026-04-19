@@ -105,10 +105,13 @@
                 <ColumnDefinition Width="80*"/>
                 <ColumnDefinition Width="112*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Visibility="Collapsed" x:Name="marginsnameinch" x:Uid="marginsnameinch" Margin="0,16,0,10" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
-            <TextBlock Visibility="Collapsed" x:Name="marginsnamecm" x:Uid="marginsnamecm" Margin="0,16,0,10" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
-            <TextBlock Visibility="Collapsed" x:Name="marginsnamept" x:Uid="marginsnamept" Margin="0,16,0,10" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
-            <TextBlock Visibility="Collapsed" x:Name="marginsnamepicas" x:Uid="marginsnamepicas" Margin="0,16,0,10" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
+            <TextBlock x:Uid="margins" Margin="0,16,0,10" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
+            <ComboBox x:Name="UnitComboBox" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Margin="0,10,0,10" SelectionChanged="UnitComboBox_SelectionChanged">
+                <ComboBoxItem Content="Inches" Tag="Inches"/>
+                <ComboBoxItem Content="Centimeters" Tag="Centimeters"/>
+                <ComboBoxItem Content="Points" Tag="Points"/>
+                <ComboBoxItem Content="Picas" Tag="Picas"/>
+            </ComboBox>
 
             <TextBox x:Name="RightMarginTextBox" Grid.Row="1" Grid.Column="3" Margin="0,0,0,10" Grid.RowSpan="2"/>
             <TextBox x:Name="BottomMarginTextBox" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>

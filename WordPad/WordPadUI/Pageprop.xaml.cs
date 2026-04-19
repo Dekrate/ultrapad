@@ -17,9 +17,23 @@ namespace WordPad.WordPadUI
         public Dictionary<string, (double Width, double Height)> paperSizes;
         private Thickness currentMargins;
         private bool isOrientationChanged = false;
+        
+        // Debug logger
+        private static async void LogDebug(string message)
+        {
+            try
+            {
+                var folder = Windows.Storage.ApplicationData.Current.LocalFolder;
+                var file = await folder.CreateFileAsync("pageprop_debug.txt", Windows.Storage.CreationCollisionOption.OpenIfExists);
+                await Windows.Storage.FileIO.AppendTextAsync(file, $"{DateTime.Now:HH:mm:ss.fff} - {message}\n");
+            }
+            catch { }
+        }
+        
         public Pageprop()
         {
             InitializeComponent();
+            LogDebug("Pageprop constructor called");
             LoadUI();
         }
 
@@ -58,24 +72,20 @@ namespace WordPad.WordPadUI
             // Load the Print Page Numbers setting
             LoadPrintPageNumbersSetting();
 
-            // Load the saved unit value
-            string unit = (string)Windows.Storage.ApplicationData.Current.LocalSettings.Values["unit"];
-            if (unit == "inches")
+            // Load the saved unit value and set ComboBox
+            string unit = (string)Windows.Storage.ApplicationData.Current.LocalSettings.Values["unitSetting"] ?? "Centimeters";
+            
+            // Set ComboBox selection
+            foreach (ComboBoxItem item in UnitComboBox.Items)
             {
-                marginsnameinch.Visibility = Visibility.Visible;
+                if (item.Tag.ToString() == unit)
+                {
+                    UnitComboBox.SelectedItem = item;
+                    break;
+                }
             }
-            if (unit == "cm")
-            {
-                marginsnamecm.Visibility = Visibility.Visible;
-            }
-            if (unit == "points")
-            {
-                marginsnamept.Visibility = Visibility.Visible;
-            }
-            if (unit == "picas")
-            {
-                marginsnamepicas.Visibility = Visibility.Visible;
-            }
+            
+            UpdateUnitVisibility(unit);
         }
 
         private void SetPaperSizeAndOrientation(double width, double height, string orientation)
@@ -102,8 +112,16 @@ namespace WordPad.WordPadUI
 
         private void LoadMarginValues()
         {
+            LogDebug("=== LoadMarginValues START ===");
+            
             // Load margin values and set limits
-            string unit = (string)Windows.Storage.ApplicationData.Current.LocalSettings.Values["unitSetting"];
+            string unit = (string)Windows.Storage.ApplicationData.Current.LocalSettings.Values["unitSetting"] ?? "Centimeters";
+            LogDebug($"Unit from settings: {unit}");
+            LogDebug($"LeftMarginTextBox null: {LeftMarginTextBox == null}");
+            LogDebug($"RightMarginTextBox null: {RightMarginTextBox == null}");
+            LogDebug($"TopMarginTextBox null: {TopMarginTextBox == null}");
+            LogDebug($"BottomMarginTextBox null: {BottomMarginTextBox == null}");
+            
             double maxMargin = 100.0; // Set a maximum margin value
 
             LoadAndLimitMarginValue(LeftMarginTextBox, "pagesetupLmargin", unit, maxMargin);
@@ -111,17 +129,29 @@ namespace WordPad.WordPadUI
             LoadAndLimitMarginValue(TopMarginTextBox, "pagesetupTmargin", unit, maxMargin);
             LoadAndLimitMarginValue(BottomMarginTextBox, "pagesetupBmargin", unit, maxMargin);
 
+            // Show correct unit label
+            UpdateUnitVisibility(unit);
+            
+            LogDebug($"LeftMarginTextBox.Text after: '{LeftMarginTextBox?.Text}'");
+            LogDebug($"RightMarginTextBox.Text after: '{RightMarginTextBox?.Text}'");
+            LogDebug("=== LoadMarginValues END ===");
+
             // Update the exampletextgrid margin based on the loaded values
             //UpdateMarginPreview();
+        }
+
+        private void UpdateUnitVisibility(string unit)
+        {
+            // Unit labels removed - unit is now shown in ComboBox
         }
 
         private void LoadAndLimitMarginValue(TextBox textBox, string settingKey, string unit, double maxMargin)
         {
             var settings = ApplicationData.Current.LocalSettings;
 
-            // Default margin is 30 pixels (converted to current unit)
-            double defaultMarginPixels = 30.0;
-            double defaultMargin = ConvertToUnit(defaultMarginPixels, unit ?? "cm");
+            // Default margin is 30 pixels (30/96 inches, then convert to target unit)
+            double defaultMarginInches = 30.0 / 96.0; // 30 pixels = 0.3125 inches
+            double defaultMargin = ConvertToUnit(defaultMarginInches, unit ?? "Inches");
             
             if (settings.Values.TryGetValue(settingKey, out object value))
             {
@@ -295,6 +325,68 @@ namespace WordPad.WordPadUI
                     Paper.Width = width;
                     Paper.Height = height;
                 }
+            }
+        }
+
+        private void UnitComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (UnitComboBox.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string newUnit = selectedItem.Tag.ToString();
+                string oldUnit = (string)Windows.Storage.ApplicationData.Current.LocalSettings.Values["unitSetting"] ?? "Centimeters";
+                
+                // Convert current margin values to new unit
+                if (double.TryParse(LeftMarginTextBox.Text, out double left))
+                    LeftMarginTextBox.Text = ConvertMarginValue(left, oldUnit, newUnit).ToString("0.##").TrimEnd('0').TrimEnd('.');
+                
+                if (double.TryParse(RightMarginTextBox.Text, out double right))
+                    RightMarginTextBox.Text = ConvertMarginValue(right, oldUnit, newUnit).ToString("0.##").TrimEnd('0').TrimEnd('.');
+                
+                if (double.TryParse(TopMarginTextBox.Text, out double top))
+                    TopMarginTextBox.Text = ConvertMarginValue(top, oldUnit, newUnit).ToString("0.##").TrimEnd('0').TrimEnd('.');
+                
+                if (double.TryParse(BottomMarginTextBox.Text, out double bottom))
+                    BottomMarginTextBox.Text = ConvertMarginValue(bottom, oldUnit, newUnit).ToString("0.##").TrimEnd('0').TrimEnd('.');
+                
+                // Update visibility of unit labels
+                UpdateUnitVisibility(newUnit);
+                
+                // Save new unit setting
+                Windows.Storage.ApplicationData.Current.LocalSettings.Values["unitSetting"] = newUnit;
+            }
+        }
+        
+        private double ConvertMarginValue(double value, string fromUnit, string toUnit)
+        {
+            // First convert to inches
+            double inches;
+            switch (fromUnit)
+            {
+                case "Centimeters":
+                    inches = value / 2.54;
+                    break;
+                case "Points":
+                    inches = value / 72.0;
+                    break;
+                case "Picas":
+                    inches = value / 6.0;
+                    break;
+                default:
+                    inches = value; // Inches
+                    break;
+            }
+            
+            // Then convert from inches to target unit
+            switch (toUnit)
+            {
+                case "Centimeters":
+                    return inches * 2.54;
+                case "Points":
+                    return inches * 72.0;
+                case "Picas":
+                    return inches * 6.0;
+                default:
+                    return inches; // Inches
             }
         }
     }

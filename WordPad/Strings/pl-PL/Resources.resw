@@ -662,4 +662,16 @@
   <data name="ContributorDekrate.Text" xml:space="preserve">
     <value>Bug fixes: Dekrate</value>
   </data>
+<data name="_10ptspace.Text" xml:space="preserve">
+    <value>Dodaj 10-punktową spację po akapitach</value>
+  </data>
+  <data name="FontSizeError0To300" xml:space="preserve">
+    <value>Rozmiar czcionki musi być liczbą między 0 a 300.</value>
+  </data>
+  <data name="FontSizeError8To200" xml:space="preserve">
+    <value>Rozmiar czcionki musi być liczbą między 8 a 200.</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
 </root>
