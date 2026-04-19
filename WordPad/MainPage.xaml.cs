@@ -1988,7 +1988,8 @@ private void AnimateZoomSecond(double fromValue, double toValue)
         async void DataTransferManager_DataRequested(DataTransferManager sender, DataRequestedEventArgs args)
         {
             DataRequest request = args.Request;
-            request.Data.Properties.Title = "My Custom Subject";
+            string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
+            request.Data.Properties.Title = fileName;
 
             // Retrieve the RTF content from the RichEditBox.
             string rtfContent;
@@ -1996,10 +1997,10 @@ private void AnimateZoomSecond(double fromValue, double toValue)
 
             // Access the temporary folder.
             var storageFolder = Windows.Storage.ApplicationData.Current.TemporaryFolder;
-            var fileName = "Document.rtf";
+            var tempFileName = "Document.rtf";
 
             // Create a new file.
-            var rtfFile = await storageFolder.CreateFileAsync(fileName, Windows.Storage.CreationCollisionOption.ReplaceExisting);
+            var rtfFile = await storageFolder.CreateFileAsync(tempFileName, Windows.Storage.CreationCollisionOption.ReplaceExisting);
 
             // Write the RTF content to the new file.
             await Windows.Storage.FileIO.WriteTextAsync(rtfFile, rtfContent);
@@ -2019,8 +2020,17 @@ private void AnimateZoomSecond(double fromValue, double toValue)
 
         }
 
-        private void CloseMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+        private async void CloseMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
         {
+            if (!saved)
+            {
+                bool proceed = await ShowUnsavedDialogSE();
+                if (!proceed)
+                {
+                    return; // User cancelled or saved - don't exit
+                }
+                // User clicked "Don't Save" - proceed to exit
+            }
             Application.Current.Exit();
         }
 
