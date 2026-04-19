@@ -119,16 +119,26 @@ namespace WordPad.WordPadUI
         {
             var settings = ApplicationData.Current.LocalSettings;
 
+            // Default margin is 30 pixels (converted to current unit)
+            double defaultMarginPixels = 30.0;
+            double defaultMargin = ConvertToUnit(defaultMarginPixels, unit ?? "cm");
+            
             if (settings.Values.TryGetValue(settingKey, out object value))
             {
-                // double margin = ConvertFromUnit(Convert.ToDouble(value), "Inches");
                 Debug.WriteLine("unitsetting!" + value);
-
-                // Limit the margin value
-                // margin = Math.Min(maxMargin, margin);
-
-                //string formattedMargin = ConvertToUnit(margin, unit).ToString("0.##"); // Display with up to 2 decimal places
-                //textBox.Text = formattedMargin.TrimEnd('0').TrimEnd('.'); // Remove trailing "00" or "." if present
+                if (double.TryParse(value.ToString(), out double margin))
+                {
+                    textBox.Text = margin.ToString("0.##").TrimEnd('0').TrimEnd('.');
+                }
+                else
+                {
+                    textBox.Text = defaultMargin.ToString("0.##").TrimEnd('0').TrimEnd('.');
+                }
+            }
+            else
+            {
+                // Set default margin value
+                textBox.Text = defaultMargin.ToString("0.##").TrimEnd('0').TrimEnd('.');
             }
         }
 

@@ -1,4 +1,4 @@
-﻿using DocumentFormat.OpenXml.Bibliography;
+using DocumentFormat.OpenXml.Bibliography;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -28,6 +28,14 @@ namespace WordPad.WordPadUI.Ribbon
         private bool updateFontFormat = true;
         ApplicationDataContainer localSettings = ApplicationData.Current.LocalSettings;
         public RichEditBox Editor { get; set; }
+        
+        private static Windows.ApplicationModel.Resources.ResourceLoader _loader;
+        private static Windows.ApplicationModel.Resources.ResourceLoader GetLoader()
+        {
+            if (_loader == null)
+                _loader = Windows.ApplicationModel.Resources.ResourceLoader.GetForCurrentView();
+            return _loader;
+        }
 
         public List<double> FontSizes { get; } = new List<double>()
             {
@@ -124,8 +132,8 @@ namespace WordPad.WordPadUI.Ribbon
 
                 var dialog = new ContentDialog
                 {
-                    Content = "The font size must be a number between 0 and 300.",
-                    CloseButtonText = "Close",
+                    Content = GetLoader().GetString("FontSizeError0To300"),
+                    CloseButtonText = GetLoader().GetString("CloseButton"),
                     DefaultButton = ContentDialogButton.Close
                 };
                 var task = dialog.ShowAsync();
@@ -218,8 +226,8 @@ namespace WordPad.WordPadUI.Ribbon
 
                 var dialog = new ContentDialog
                 {
-                    Content = "The font size must be a number between 8 and 200.",
-                    CloseButtonText = "Close",
+                    Content = GetLoader().GetString("FontSizeError8To200"),
+                    CloseButtonText = GetLoader().GetString("CloseButton"),
                     DefaultButton = ContentDialogButton.Close
                 };
                 var task = dialog.ShowAsync();
