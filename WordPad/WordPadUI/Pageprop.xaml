@@ -1,4 +1,4 @@
-﻿<ContentDialog
+<ContentDialog
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:WordPad.WordPadUI"
@@ -83,10 +83,10 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <TextBlock x:Uid="orientation" Margin="0,16,0,7" Grid.Row="0" FontSize="14" Grid.ColumnSpan="2" FontFamily="Segoe UI Variable Display Semibold" FontWeight="Bold"/>
-            <RadioButton x:Uid="portrait" x:Name="orientationportait" Checked="orientationportait_Checked" Tag="Landscape"  Grid.Row="2" Margin="0,3,0,10" />
-            <RadioButton x:Uid="landscape" x:Name="orientationlandscape" Checked="orientationlandscape_Checked" Tag="Portrait"  Grid.Row="1" Margin="0,3,0,1" />
+            <RadioButton x:Uid="portrait" x:Name="orientationportait" Checked="orientationportait_Checked" Tag="Portrait" Grid.Row="1" Margin="0,3,0,1" />
+            <RadioButton x:Uid="landscape" x:Name="orientationlandscape" Checked="orientationlandscape_Checked" Tag="Landscape" Grid.Row="2" Margin="0,3,0,10" />
         </Grid>
-        <Grid Visibility="Collapsed" Grid.Row="3" BorderBrush="{ThemeResource SystemChromeMediumColor}" BorderThickness="0,0,0,1">
+        <Grid Visibility="Visible" Grid.Row="3" BorderBrush="{ThemeResource SystemChromeMediumColor}" BorderThickness="0,0,0,1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="8*">
 

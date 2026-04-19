@@ -61,6 +61,18 @@ namespace RectifyPad
     /// </summary>
 public sealed partial class MainPage : Page
     {
+        // Debug logger
+        private static async void LogDebug(string message)
+        {
+            try
+            {
+                var folder = Windows.Storage.ApplicationData.Current.LocalFolder;
+                var file = await folder.CreateFileAsync("debug_log.txt", Windows.Storage.CreationCollisionOption.OpenIfExists);
+                await Windows.Storage.FileIO.AppendTextAsync(file, $"{DateTime.Now:HH:mm:ss.fff} - {message}\n");
+            }
+            catch { }
+        }
+
 private bool saved = true;
 
         public bool _wasOpen = false;
@@ -2069,6 +2081,40 @@ private void AnimateZoomSecond(double fromValue, double toValue)
             var format = Editor.Document.GetDefaultParagraphFormat();
             format.ListStart = 1;
             Editor.Document.SetDefaultParagraphFormat(format);
+            LoadPageSetupSettings();
+        }
+
+        private void LoadPageSetupSettings()
+        {
+            try
+            {
+                var settings = Windows.Storage.ApplicationData.Current.LocalSettings;
+                
+                // Load margins - default 30 to match TextRuler
+                string Lmargin = settings.Values["pagesetupLmargin"] as string ?? "30";
+                string Rmargin = settings.Values["pagesetupRmargin"] as string ?? "30";
+                string Tmargin = settings.Values["pagesetupTmargin"] as string ?? "30";
+                string Bmargin = settings.Values["pagesetupBmargin"] as string ?? "30";
+                
+                double left = double.TryParse(Lmargin, out double l) ? l : 30;
+                double right = double.TryParse(Rmargin, out double r) ? r : 30;
+                double top = double.TryParse(Tmargin, out double t) ? t : 30;
+                double bottom = double.TryParse(Bmargin, out double b) ? b : 30;
+                
+                // Ensure minimum margin of 30
+                left = Math.Max(left, 30);
+                right = Math.Max(right, 30);
+                top = Math.Max(top, 30);
+                bottom = Math.Max(bottom, 30);
+                
+                Editor.Padding = new Thickness(left, top, right, bottom);
+                LogDebug($"Padding set to {left},{top},{right},{bottom}");
+            }
+            catch (Exception ex)
+            {
+                LogDebug($"LoadPageSetupSettings ERROR: {ex.Message}");
+                Editor.Padding = new Thickness(30, 30, 30, 30);
+            }
         }
 
         private int FindWordStart(RichEditBox richEditBox, int position)

@@ -408,13 +408,14 @@
                     x:Uid="sharebuttontoolbar"
         Click="ShareButton_Click" />
             <AppBarSeparator />
-            <Button Style="{StaticResource MenuButton}"
+            <Button x:Name="UndoButton"
+                    Style="{StaticResource MenuButton}"
                     x:Uid="undobuttontoolbar"
                     ToolTipService.Placement="Top"
                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
                     Content="&#xE7A7;"
-                    Click="Undo_Click" 
-                    >
+                    Click="Undo_Click"
+                    IsEnabled="False">
 
                 <Button.KeyboardAccelerators>
                     <KeyboardAccelerator Key="Z"
@@ -422,12 +423,14 @@
                 </Button.KeyboardAccelerators>
             </Button>
 
-            <Button Style="{StaticResource MenuButton}"
+            <Button x:Name="RedoButton"
+                    Style="{StaticResource MenuButton}"
                     x:Uid="redobuttontoolbar"
                     ToolTipService.Placement="Top"
                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
                     Content="&#xE7A6;"
-                    Click="Redo_Click">
+                    Click="Redo_Click"
+                    IsEnabled="False">
                 <Button.KeyboardAccelerators>
                     <KeyboardAccelerator Key="Y"
                                                  Modifiers="Control" />
@@ -845,7 +848,7 @@ VerticalAlignment="Top"
 
 
         </Grid>
-        <Border Grid.Column="0" x:Name="RulerBorder" BorderBrush="Transparent" BorderThickness="1" VerticalAlignment="Top" Height="40" Grid.Row="4" Grid.RowSpan="7" Grid.ColumnSpan="3">
+        <Border Grid.Column="0" x:Name="RulerBorder" BorderBrush="Transparent" BorderThickness="1" VerticalAlignment="Top" Height="40" Grid.Row="4" Grid.RowSpan="7" Grid.ColumnSpan="3" Width="816" HorizontalAlignment="Center">
             <my:TextRuler x:Name="TextRuler" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Visibility="{x:Bind Mode=OneWay, Path=RulerToggle.IsChecked}"/>
         </Border>
         <Border Visibility="Collapsed" x:Name="DocTreeBorder" Grid.Row="4" Loaded="ShadowRect_Loaded" CornerRadius="10" Translation="0,0,19" Grid.Column="0" Margin="10">
@@ -860,8 +863,8 @@ VerticalAlignment="Top"
               SizeChanged="EditorContentHost_SizeChanged" Grid.Column="0" Grid.ColumnSpan="3">
             <Grid x:Name="EditorContainer">
                 <ScrollViewer x:Name="RichTextScrollView"  HorizontalScrollBarVisibility="Visible" ZoomMode="Enabled" MinZoomFactor="0.5" MaxZoomFactor="3" VerticalAlignment="Top" ViewChanged="RichTextScrollView_ViewChanged">
-                    <Grid x:Name="EditorMandatoryPrintingGrid" Height="1116"   Width="816">
-                        <local:Editor x:Name="Editor" Padding="45,45,45,45" KeyDown="Editor_KeyDown_1" Loaded="Editor_Loaded" SizeChanged="Editor_SizeChanged" Height="1116" Width="816" Style="{StaticResource MinEditStyleNeo}" SelectionChanged="editor_SelectionChanged" TextChanged="Editor_TextChanged" RenderTransformOrigin="0.5,0.5" IsSpellCheckEnabled="False" x:FieldModifier="public" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
+                    <Grid x:Name="EditorMandatoryPrintingGrid" Height="1116" Width="816" Background="{ThemeResource LayerFillColorDefaultBrush}">
+                        <local:Editor x:Name="Editor" Padding="30,30,30,30" KeyDown="Editor_KeyDown_1" Loaded="Editor_Loaded" SizeChanged="Editor_SizeChanged" Height="1116" Width="816" Style="{StaticResource MinEditStyleNeo}" SelectionChanged="editor_SelectionChanged" TextChanged="Editor_TextChanged" RenderTransformOrigin="0.5,0.5" IsSpellCheckEnabled="False" x:FieldModifier="public" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
                             <RichEditBox.Resources>
                                 <Storyboard x:Name="REBOpenAnimation">
                                     <DoubleAnimation Storyboard.TargetName="REBScale" Storyboard.TargetProperty="ScaleX" From="0.95" To="1.0" Duration="0:0:0.4">

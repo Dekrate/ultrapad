@@ -394,7 +394,7 @@
             <Grid Margin="0,-14,0,-6" VerticalAlignment="Top">
                 <Border BorderThickness="1" Translation="0,0,9" Loaded="Border_Loaded" Margin="0,20,0,0" CornerRadius="4" Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}" Height="26" VerticalAlignment="Top" BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}">
                 </Border>
-                <Grid Name="test" Height="24" BorderThickness="1,0,1,0" BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}" Margin="55,21,55,0" Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}" VerticalAlignment="Top">
+                <Grid Name="test" Height="24" BorderThickness="1,0,1,0" BorderBrush="{ThemeResource CardStrokeColorDefaultSolidBrush}" Margin="30,21,30,0" Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}" VerticalAlignment="Top">
                     <StackPanel Spacing="19" Orientation="Horizontal" Opacity="0.65" VerticalAlignment="Center">
                         <Border BorderThickness="1" Width="1" Height="7" BorderBrush="{StaticResource TextFillColorPrimaryBrush}"/>
                         <Border BorderThickness="1" Width="1" Height="4" BorderBrush="{StaticResource TextFillColorPrimaryBrush}"/>
@@ -502,9 +502,9 @@
                         <Border BorderThickness="1" Width="1" Height="7" BorderBrush="{StaticResource TextFillColorPrimaryBrush}"/>
                     </StackPanel>
                 </Grid>
-                <Slider x:Name="LeftInd" IsThumbToolTipEnabled="False" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="45,25,0,0" ValueChanged="LeftInd_ValueChanged" Maximum="225" Width="310" TickFrequency="1" TickPlacement="None" Style="{StaticResource RulerSlider}" Height="32"/>
-                <Slider x:Name="RightInd" IsThumbToolTipEnabled="False" HorizontalAlignment="Right" Margin="0,25,45,0" FlowDirection="RightToLeft" VerticalAlignment="Top" Grid.Column="1" ValueChanged="RightInd_ValueChanged" Maximum="225" Width="310" TickFrequency="1" TickPlacement="None" Style="{StaticResource RulerSlider}"/>
-                <Slider x:Name="TabIndent" IsThumbToolTipEnabled="False" VerticalAlignment="Top" Margin="45,4,45,0" Maximum="500" ValueChanged="TabIndent_ValueChanged" Style="{StaticResource IndentSlider}" Height="27" TickPlacement="None"/>
+                <Slider x:Name="LeftInd" IsThumbToolTipEnabled="False" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,25,0,0" ValueChanged="LeftInd_ValueChanged" Maximum="225" Width="310" TickFrequency="1" TickPlacement="None" Style="{StaticResource RulerSlider}" Height="32"/>
+                <Slider x:Name="RightInd" IsThumbToolTipEnabled="False" HorizontalAlignment="Right" Margin="0,25,30,0" FlowDirection="RightToLeft" VerticalAlignment="Top" Grid.Column="1" ValueChanged="RightInd_ValueChanged" Maximum="225" Width="310" TickFrequency="1" TickPlacement="None" Style="{StaticResource RulerSlider}"/>
+                <Slider x:Name="TabIndent" IsThumbToolTipEnabled="False" VerticalAlignment="Top" Margin="30,4,30,0" Maximum="500" ValueChanged="TabIndent_ValueChanged" Style="{StaticResource IndentSlider}" Height="27" TickPlacement="None"/>
             </Grid>
         </ScrollViewer>
     </Grid>

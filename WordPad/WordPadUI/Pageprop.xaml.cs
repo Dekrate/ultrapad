@@ -1,4 +1,4 @@
-﻿using RectifyPad;
+using RectifyPad;
 using RectifyPad;
 using System;
 using System.Collections.Generic;
@@ -81,7 +81,7 @@ namespace WordPad.WordPadUI
         private void SetPaperSizeAndOrientation(double width, double height, string orientation)
         {
             // Swap width and height if orientation is Landscape
-            if (orientation == "Portrait")
+            if (orientation == "Landscape")
             {
                 double temp = width;
                 width = height;
@@ -96,8 +96,8 @@ namespace WordPad.WordPadUI
             //UpdateMarginPreview();
 
             // Update the orientation radio buttons
-            orientationportait.IsChecked = orientation == "Landscape";
-            orientationlandscape.IsChecked = orientation == "Portrait";
+            orientationportait.IsChecked = orientation == "Portrait";
+            orientationlandscape.IsChecked = orientation == "Landscape";
         }
 
         private void LoadMarginValues()
