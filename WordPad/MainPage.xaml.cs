@@ -555,12 +555,26 @@ private bool saved = true;
 
         private void Undo_Click(object sender, RoutedEventArgs e)
         {
-            Editor.Document.Undo();
+            try
+            {
+                Editor.Document.Undo();
+            }
+            catch
+            {
+                // Nothing to undo - ignore silently
+            }
         }
 
         private void Redo_Click(object sender, RoutedEventArgs e)
         {
-            Editor.Document.Redo();
+            try
+            {
+                Editor.Document.Redo();
+            }
+            catch
+            {
+                // Nothing to redo - ignore silently
+            }
         }
         private void Cut_Click(object sender, RoutedEventArgs e)
         {
@@ -632,17 +646,18 @@ private void ZoomSlider_ValueChanged(object sender, Windows.UI.Xaml.Controls.Pri
             object value = Editor.Document.Selection.CharacterFormat.Bold = FormatEffect.Toggle;
         }
 
-private async Task ShowUnsavedDialog()
+        private async Task ShowUnsavedDialog()
         {
             string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
             ContentDialog aboutDialog = new ContentDialog()
             {
-                Title = GetLoader().GetString("UnsavedDialogTitle"),
-                Content = GetLoader().GetString("UnsavedDialogContent") + " " + '\u0022' + fileName + '\u0022',
-                CloseButtonText = GetLoader().GetString("CancelButton"),
-                PrimaryButtonText = GetLoader().GetString("SaveButton"),
-                SecondaryButtonText = GetLoader().GetString("DontSaveButton"),
-
+                Title = "Czy chcesz zapisać zmiany?",
+                Content = "Masz niezapisane zmiany w dokumencie " + '\u0022' + fileName + '\u0022' + ".",
+                CloseButtonText = "Anuluj",
+                PrimaryButtonText = "Zapisz",
+                SecondaryButtonText = "Nie zapisuj",
+                XamlRoot = this.XamlRoot ?? Window.Current.Content.XamlRoot,
+                Style = Application.Current.Resources["DefaultContentDialogStyle"] as Windows.UI.Xaml.Style
             };
             aboutDialog.DefaultButton = ContentDialogButton.Primary;
             ContentDialogResult result = await aboutDialog.ShowAsync();
@@ -666,6 +681,8 @@ private async Task ShowUnsavedDialog()
                 CloseButtonText = GetLoader().GetString("CancelButton"),
                 PrimaryButtonText = GetLoader().GetString("SaveButton"),
                 SecondaryButtonText = GetLoader().GetString("DontSaveButton"),
+                XamlRoot = this.XamlRoot ?? Window.Current.Content.XamlRoot,
+                Style = Application.Current.Resources["DefaultContentDialogStyle"] as Windows.UI.Xaml.Style
             };
 
             aboutDialog.DefaultButton = ContentDialogButton.Primary;
@@ -1988,25 +2005,38 @@ private void AnimateZoomSecond(double fromValue, double toValue)
         async void DataTransferManager_DataRequested(DataTransferManager sender, DataRequestedEventArgs args)
         {
             DataRequest request = args.Request;
-            string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
-            request.Data.Properties.Title = fileName;
+            // Get deferral since we're doing async operations
+            DataRequestDeferral deferral = request.GetDeferral();
+            try
+            {
+                string fileName = AppTitle.Text.Replace(" - " + appTitleStr, "");
+                request.Data.Properties.Title = fileName;
 
-            // Retrieve the RTF content from the RichEditBox.
-            string rtfContent;
-            Editor.Document.GetText(Windows.UI.Text.TextGetOptions.FormatRtf, out rtfContent);
+                // Retrieve the RTF content from the RichEditBox.
+                string rtfContent;
+                Editor.Document.GetText(Windows.UI.Text.TextGetOptions.FormatRtf, out rtfContent);
 
-            // Access the temporary folder.
-            var storageFolder = Windows.Storage.ApplicationData.Current.TemporaryFolder;
-            var tempFileName = "Document.rtf";
+                // Access the temporary folder.
+                var storageFolder = Windows.Storage.ApplicationData.Current.TemporaryFolder;
+                var tempFileName = fileName.EndsWith(".rtf") ? fileName : fileName + ".rtf";
 
-            // Create a new file.
-            var rtfFile = await storageFolder.CreateFileAsync(tempFileName, Windows.Storage.CreationCollisionOption.ReplaceExisting);
+                // Create a new file.
+                var rtfFile = await storageFolder.CreateFileAsync(tempFileName, Windows.Storage.CreationCollisionOption.ReplaceExisting);
 
-            // Write the RTF content to the new file.
-            await Windows.Storage.FileIO.WriteTextAsync(rtfFile, rtfContent);
+                // Write the RTF content to the new file.
+                await Windows.Storage.FileIO.WriteTextAsync(rtfFile, rtfContent);
 
-            // Attach the file to the DataRequest.
-            request.Data.SetStorageItems(new List<Windows.Storage.IStorageItem> { rtfFile });
+                // Attach the file to the DataRequest.
+                request.Data.SetStorageItems(new List<Windows.Storage.IStorageItem> { rtfFile });
+            }
+            catch (Exception ex)
+            {
+                request.FailWithDisplayText("Error preparing file: " + ex.Message);
+            }
+            finally
+            {
+                deferral.Complete();
+            }
         }
 
 
